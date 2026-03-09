@@ -1,0 +1,38 @@
+triggers:
+  - name: ingest_monthly
+    pipeline_uuid: ingest_bronze
+    schedule_type: time
+    schedule_interval: '@monthly'
+    start_time: 2024-01-01 00:00:00
+    status: active
+    variables: {}
+
+  - name: dbt_after_ingest
+    pipeline_uuid: dbt_build_silver
+    schedule_type: event
+    event_matcher:
+      event_type: pipeline_run.status.completed
+      pipeline_uuid: ingest_bronze
+      pipeline_schedule_id: null
+    status: active
+    variables: {}
+
+  - name: dbt_gold_after_silver
+    pipeline_uuid: dbt_build_gold
+    schedule_type: event
+    event_matcher:
+      event_type: pipeline_run.status.completed
+      pipeline_uuid: dbt_build_silver
+      pipeline_schedule_id: null
+    status: active
+    variables: {}
+
+  - name: quality_after_gold
+    pipeline_uuid: quality_checks
+    schedule_type: event
+    event_matcher:
+      event_type: pipeline_run.status.completed
+      pipeline_uuid: dbt_build_gold
+      pipeline_schedule_id: null
+    status: active
+    variables: {}

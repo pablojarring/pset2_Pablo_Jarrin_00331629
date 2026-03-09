@@ -1,0 +1,3 @@
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "ingest_bronze"}, "timestamp": 1772988037, "user": 1}
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "ingest_bronze_backfill"}, "timestamp": 1772997203, "user": 1}
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "dbt_build_silver"}, "timestamp": 1773010834, "user": 1}

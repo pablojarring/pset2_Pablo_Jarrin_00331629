@@ -1,0 +1,1 @@
+{"operation": "create", "resource": {"type": "pipeline", "uuid": "dbt_build_gold"}, "timestamp": 1773017588, "user": 1}

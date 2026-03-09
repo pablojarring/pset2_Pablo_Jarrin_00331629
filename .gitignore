@@ -1,0 +1,40 @@
+# === Credentials ===
+.env
+
+# === PostgreSQL data ===
+postgres_data/
+
+# === pgAdmin data ===
+pgadmin_data/
+
+# === Mage internal data / logs ===
+mage_data/default_repo/mage_data/
+mage_data/default_repo/logs/
+mage_data/default_repo/.mage_temp_profiles
+mage_data/default_repo/.preferences.yaml
+mage_data/default_repo/.variables/
+mage_data/default_repo/.file_versions/
+mage_data/default_repo/.ssh_tunnel/
+mage_data/default_repo/__pycache__/
+
+# === CSV files ===
+*.csv
+
+# === Raw data files ===
+data/
+
+# === Python cache ===
+__pycache__/
+*.pyc
+*.pyo
+
+# === Jupyter checkpoints ===
+.ipynb_checkpoints/
+
+# === OS files ===
+.DS_Store
+Thumbs.db
+
+# === IDE ===
+.vscode/
+.idea/

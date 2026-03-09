@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "Fact table for taxi trips"
+    columns:
+      - name: trip_key
+        description: "Primary key for the trip"
+        tests:
+          - unique
+          - not_null
+      - name: pu_zone_key
+        tests:
+          - relationships:
+              to: ref('dim_zone')
+              field: zone_key
+      - name: do_zone_key
+        tests:
+          - relationships:
+              to: ref('dim_zone')
+              field: zone_key
+      - name: pickup_date_key
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+
+  - name: dim_zone
+    description: "Dimension table for taxi zones"
+    columns:
+      - name: zone_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Dimension table for dates"
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_service_type
+    description: "Dimension table for service types"
+    columns:
+      - name: service_type
+        tests:
+          - accepted_values:
+              values: ['yellow', 'green']
+
+  - name: dim_payment_type
+    description: "Dimension table for payment types"
+    columns:
+      - name: payment_type
+        tests:
+          - accepted_values:
+              values: ['cash', 'card', 'other']
